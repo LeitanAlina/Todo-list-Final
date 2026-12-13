@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Happy ToDo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="page-header">
+      <div class="eyebrow">YOUR HAPPY PRODUCTIVITY SPACE</div>
+
+      <h1>My Happy ToDo</h1>
+
+      <p class="subtitle">
+        Маленькие шаги — большие достижения!
+      </p>
+
+      <div class="decorative-star"></div>
+    </header>
+
+    <section class="form-card">
+      <h2>Добавим новое дело?</h2>
+
+      <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <div class="errors">
+          <% errors.forEach(error => { %>
+            <p><%= error.msg %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form action="/tasks" method="POST">
+        <input
+          type="text"
+          name="title"
+          placeholder="Что нужно сделать?"
+          value="<%= typeof formData !== 'undefined' ? formData.title : '' %>"
+          required
+        >
+
+        <textarea
+          name="description"
+          placeholder="Добавь немного подробностей..."
+        ><%= typeof formData !== 'undefined' ? formData.description : '' %></textarea>
+
+        <button type="submit">Добавить задачу</button>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <h2>Мои задачи</h2>
+        <span class="task-count"><%= todos.length %> дел</span>
+      </div>
+
+      <% if (todos.length === 0) { %>
+        <div class="empty-state">
+          <h3>Здесь пока пусто!</h3>
+          <p>Самое время добавить первое дело.</p>
+        </div>
+      <% } %>
+
+      <% todos.forEach(todo => { %>
+        <article class="todo-card">
+
+          <div class="todo-content">
+            <h3><%= todo.title %></h3>
+
+            <% if (todo.description) { %>
+              <p><%= todo.description %></p>
+            <% } %>
+
+            <span class="status">
+              <%= todo.completed ? "Выполнена" : "В процессе" %>
+            </span>
+          </div>
+
+          <div class="actions">
+            <a
+              class="edit-link"
+              href="/tasks/<%= todo._id %>/edit"
+            >
+              Редактировать
+            </a>
+
+            <form
+              action="/tasks/<%= todo._id %>/delete"
+              method="POST"
+            >
+              <button class="delete-button" type="submit">
+                Удалить
+              </button>
+            </form>
+          </div>
+
+        </article>
+      <% }) %>
+
+    </section>
+
+    <footer class="page-footer">
+      Made with love and a little sparkle
+    </footer>
+
+  </main>
+</body>
+</html>

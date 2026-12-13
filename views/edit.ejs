@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактирование задачи</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="page-header">
+      <div class="eyebrow">EDIT YOUR TASK</div>
+      <h1>Редактирование</h1>
+      <p class="subtitle">Всё можно изменить!</p>
+    </header>
+
+    <section class="form-card">
+
+      <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <div class="errors">
+          <% errors.forEach(error => { %>
+            <p><%= error.msg %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form action="/tasks/<%= todo._id %>/update" method="POST">
+
+        <input
+          type="text"
+          name="title"
+          value="<%= todo.title %>"
+          placeholder="Название задачи"
+          required
+        >
+
+        <textarea
+          name="description"
+          placeholder="Описание задачи"
+        ><%= todo.description %></textarea>
+
+        <label class="checkbox-row">
+          <input
+            type="checkbox"
+            name="completed"
+            value="true"
+            <%= todo.completed ? "checked" : "" %>
+          >
+          Задача выполнена
+        </label>
+
+        <button type="submit">Сохранить изменения</button>
+
+      </form>
+
+      <a href="/" class="back-link">Вернуться к списку задач</a>
+
+    </section>
+
+    <footer class="page-footer">
+      My Happy ToDo
+    </footer>
+
+  </main>
+</body>
+</html>

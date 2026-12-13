@@ -1,0 +1,275 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff0f5;
+  color: #44334f;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: #a45baf;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.page-header h1 {
+  font-size: 38px;
+  color: #e65b9a;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #927d9b;
+  font-size: 16px;
+}
+
+.form-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 35px;
+  border: 2px solid #f8cce0;
+}
+
+h2 {
+  color: #a45baf;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #e8c9e5;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #d66bb0;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  background-color: #d66bb0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #bd5196;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.task-count {
+  background-color: #e5d7fa;
+  color: #7951a5;
+  padding: 7px 13px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.todo-card {
+  background-color: white;
+  border: 2px solid #f5d4e5;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.todo-content h3 {
+  color: #9c58a5;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.todo-content p {
+  color: #82758b;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.status {
+  display: inline-block;
+  background-color: #e1f4d5;
+  color: #578345;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.actions form {
+  margin: 0;
+}
+
+.edit-link {
+  display: inline-block;
+  background-color: #a88bd8;
+  color: white;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.edit-link:hover {
+  background-color: #8e70c1;
+}
+
+.delete-button {
+  background-color: #f08a8a;
+}
+
+.delete-button:hover {
+  background-color: #d96e6e;
+}
+
+.errors {
+  background-color: #ffe4e4;
+  color: #c44949;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.errors p {
+  margin-bottom: 5px;
+}
+
+.empty-state {
+  background-color: white;
+  border: 2px dashed #e8b8d5;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  color: #d66bb0;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #927d9b;
+}
+
+.page-footer {
+  text-align: center;
+  color: #aa94b1;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 25px 15px;
+  }
+
+  .page-header h1 {
+    font-size: 30px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .todo-card {
+    padding: 16px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #795b88;
+  font-weight: bold;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #d66bb0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background-color: #e5d7fa;
+  color: #7951a5;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-link:hover {
+  background-color: #d3bff3;
+  color: #603b8b;
+}
